@@ -1,6 +1,7 @@
 name: "Bug report"
 description: "Something in this project does not work as expected."
 labels: [ fix ]
+
 body:
     -   type: markdown
         attributes:

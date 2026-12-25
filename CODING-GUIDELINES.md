@@ -28,7 +28,7 @@ requests and releases are in [CONTRIBUTING.md](CONTRIBUTING.md).
 - In YAML, put double quotes only around text people read (`name`, `label`, `description`, form
   options and messages) and values YAML would misread without them (`"*"`, `"1.10"`). Everything
   else has no quotes (`uses`, `run`, `runs-on`, `branches`, `id`, `type`).
-- In workflows, one blank line separates the top-level sections (`name`, `on`, `permissions`,
-  `jobs`), comes before `steps:` and separates each step from the next. Every step
-  has a `name`.
-- In issue templates, one blank line separates each field from the next.
+- In every YAML file, one blank line comes before each top-level section that opens a block (`on:`,
+  `jobs:`, `body:`, `updates:`), before `steps:`, and between list items that hold keys (steps, form
+  fields, Dependabot entries). Short lists of plain values stay together.
+- Every workflow step has a `name`.
