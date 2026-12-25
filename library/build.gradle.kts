@@ -43,6 +43,11 @@ kotlin {
         binaries.executable()
     }
 
+    @OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
+    abiValidation {
+        enabled = true
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.compose.multiplatform.ui)

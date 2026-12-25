@@ -41,3 +41,12 @@ val exampleAppModules = setOf("android", "desktop", "web", "compose")
 exampleAppModules.forEach { module ->
     include(":example:$module")
 }
+
+/*
+ * Every build output goes under .build: the root project to .build/project, and each module to
+ * .build/<path>, for example .build/library and .build/example-web.
+ */
+gradle.beforeProject {
+    val directory = if (path == ":") "project" else path.removePrefix(":").replace(':', '-')
+    layout.buildDirectory.set(rootProject.layout.projectDirectory.dir(".build/$directory"))
+}

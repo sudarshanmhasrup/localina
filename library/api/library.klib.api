@@ -1,0 +1,35 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <io.github.sudarshanmhasrup.localina:library>
+open annotation class io.github.sudarshanmhasrup.localina.annoations/ExperimentalLocalinaApi : kotlin/Annotation { // io.github.sudarshanmhasrup.localina.annoations/ExperimentalLocalinaApi|null[0]
+    constructor <init>() // io.github.sudarshanmhasrup.localina.annoations/ExperimentalLocalinaApi.<init>|<init>(){}[0]
+}
+
+final enum class io.github.sudarshanmhasrup.localina.api/Locale : kotlin/Enum<io.github.sudarshanmhasrup.localina.api/Locale> { // io.github.sudarshanmhasrup.localina.api/Locale|null[0]
+    enum entry English // io.github.sudarshanmhasrup.localina.api/Locale.English|null[0]
+    enum entry Hindi // io.github.sudarshanmhasrup.localina.api/Locale.Hindi|null[0]
+    enum entry Marathi // io.github.sudarshanmhasrup.localina.api/Locale.Marathi|null[0]
+
+    final val code // io.github.sudarshanmhasrup.localina.api/Locale.code|{}code[0]
+        final fun <get-code>(): kotlin/String // io.github.sudarshanmhasrup.localina.api/Locale.code.<get-code>|<get-code>(){}[0]
+    final val entries // io.github.sudarshanmhasrup.localina.api/Locale.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.sudarshanmhasrup.localina.api/Locale> // io.github.sudarshanmhasrup.localina.api/Locale.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.sudarshanmhasrup.localina.api/Locale // io.github.sudarshanmhasrup.localina.api/Locale.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.sudarshanmhasrup.localina.api/Locale> // io.github.sudarshanmhasrup.localina.api/Locale.values|values#static(){}[0]
+}
+
+final object io.github.sudarshanmhasrup.localina.api/LocaleUpdater { // io.github.sudarshanmhasrup.localina.api/LocaleUpdater|null[0]
+    final fun updateLocale(io.github.sudarshanmhasrup.localina.api/Locale) // io.github.sudarshanmhasrup.localina.api/LocaleUpdater.updateLocale|updateLocale(io.github.sudarshanmhasrup.localina.api.Locale){}[0]
+    final fun updateLocale(kotlin/String) // io.github.sudarshanmhasrup.localina.api/LocaleUpdater.updateLocale|updateLocale(kotlin.String){}[0]
+}
+
+final val io.github.sudarshanmhasrup.localina.api/io_github_sudarshanmhasrup_localina_api_LocaleUpdater$stableprop // io.github.sudarshanmhasrup.localina.api/io_github_sudarshanmhasrup_localina_api_LocaleUpdater$stableprop|#static{}io_github_sudarshanmhasrup_localina_api_LocaleUpdater$stableprop[0]
+
+final fun io.github.sudarshanmhasrup.localina.api/LocalinaApp(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // io.github.sudarshanmhasrup.localina.api/LocalinaApp|LocalinaApp(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun io.github.sudarshanmhasrup.localina.api/io_github_sudarshanmhasrup_localina_api_LocaleUpdater$stableprop_getter(): kotlin/Int // io.github.sudarshanmhasrup.localina.api/io_github_sudarshanmhasrup_localina_api_LocaleUpdater$stableprop_getter|io_github_sudarshanmhasrup_localina_api_LocaleUpdater$stableprop_getter(){}[0]
