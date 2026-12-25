@@ -44,5 +44,3 @@ dependencies {
     implementation(libs.activity)
     implementation(projects.example.compose)
 }
-
-layout.buildDirectory.set(file("$rootDir/.build/example/desktop"))

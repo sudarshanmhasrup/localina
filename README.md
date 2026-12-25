@@ -1,3 +1,4 @@
+[![PR check](https://github.com/sudarshanmhasrup/localina/actions/workflows/pr-check.yml/badge.svg)](https://github.com/sudarshanmhasrup/localina/actions/workflows/pr-check.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.sudarshanmhasrup.localina/localina.svg?label=Maven%20Central)](https://search.maven.org/artifact/io.github.sudarshanmhasrup.localina/localina)
 ![Beta](https://img.shields.io/badge/status-beta-yellow)
 [![Kotlin](https://img.shields.io/badge/kotlin-2.3.21-blue.svg?logo=kotlin&logoColor=original)](http://kotlinlang.org)
@@ -5,11 +6,12 @@
 
 ### About this project
 
-Localization is one of the most important aspects of the user experience when building software that supports
-inclusivity by allowing users to use your software in their preferred language. Compose Multiplatform supports
-localization out of the box, but changing the locale in real time is a bit trickier and requires writing a lot of
-boilerplate code, which is also challenging to understand. `Localina` Is a Kotlin Multiplatform library that allows you
-to update the locale of your Compose Multiplatform app in real time.
+Localization is one of the most important aspects of the user experience when building software that
+supports inclusivity by allowing users to use your software in their preferred language. Compose
+Multiplatform supports localization out of the box, but changing the locale in real time is a bit
+trickier and requires writing a lot of boilerplate code, which is also challenging to understand.
+`Localina` Is a Kotlin Multiplatform library that allows you to update the locale of your Compose
+Multiplatform app in real time.
 
 ### Live preview
 
@@ -17,9 +19,9 @@ View a live preview of `Localina` in action: [Localina Live Preview](https://sud
 
 ### Installation guide
 
-To get started, add the `Localina` dependency to your existing [Gradle](https://gradle.org/) project. To make `Localina`
-available in any module's classpath, copy and paste the following line into your module's `build.gradle.kts` file under
-the `dependencies` block as shown below.
+To get started, add the `Localina` dependency to your existing [Gradle](https://gradle.org/)
+project. To make `Localina` available in any module's classpath, copy and paste the following line
+into your module's `build.gradle.kts` file under the `dependencies` block as shown below.
 
 ```kotlin
 kotlin {
@@ -38,8 +40,8 @@ To quickly copy the dependency, you can use the following command:
 implementation("io.github.sudarshanmhasrup.localina:localina:1.0.0-beta4")
 ```
 
-If your project uses a version catalog for centralized dependency management, then add the following lines to your
-`libs.versions.toml` file:
+If your project uses a version catalog for centralized dependency management, then add the following
+lines to your `libs.versions.toml` file:
 
 ```
 [versions]
@@ -72,13 +74,13 @@ implementation(libs.localina)
 
 ### Usage guide
 
-It's super easy to use `Localina` for updating your app's locale in real-time. Follow these three steps and you're good
-to go.
+It's super easy to use `Localina` for updating your app's locale in real-time. Follow these three
+steps and you're good to go.
 
 #### Step 1: Add String Resources
 
-Store all your string resources under `commonMain/composeResource` directory and add localized strings for each
-supported language, like this:
+Store all your string resources under `commonMain/composeResource` directory and add localized
+strings for each supported language, like this:
 
 ```
 commonMain/composeResources/
@@ -161,15 +163,20 @@ In your browser's index.html, put the following code before loading the applicat
 | Platform | Target(s)                                      |
 |----------|------------------------------------------------|
 | Android  | `android()`                                    |
-| iOS      | `iosX64()`, `iosArm64()`,`iosSimulatorArm64()` |
+| iOS      | `iosArm64()`, `iosSimulatorArm64()`            |
 | Desktop  | `jvm()`                                        |
 | Web      | `wasmJs()`, `js()`                             |
 
 ### Contributing
 
-Contributions are welcome! Please feel free to open an issue or submit a pull request.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the
+[Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+
+### License
+
+`Localina` is licensed under the [Apache License 2.0](LICENSE).
 
 ### Thank you! 🙌
 
-Thank you so much for checking out the `Localina` project. If you like my work on this project, feel free to give a star
-to the repository. Happy coding!
+Thank you so much for checking out the `Localina` project. If you like my work on this project, feel
+free to give a star to the repository. Happy coding!

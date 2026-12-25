@@ -27,7 +27,7 @@ jobs:
                   ---
                   
                   EOF
-                  cat readme.md >> site/index.md
+                  cat README.md >> site/index.md
                   echo 'theme: jekyll-theme-cayman' > site/_config.yml
 
             - name: "Deploy to gh-pages branch"
