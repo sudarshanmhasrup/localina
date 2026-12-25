@@ -31,3 +31,4 @@ requests and releases are in [CONTRIBUTING.md](CONTRIBUTING.md).
 - In workflows, one blank line separates the top-level sections (`name`, `on`, `permissions`,
   `jobs`), comes before `steps:` and separates each step from the next. Every step
   has a `name`.
+- In issue templates, one blank line separates each field from the next.
