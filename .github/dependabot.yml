@@ -1,5 +1,6 @@
 # Opens pull requests when dependencies have updates. Grouped so one week = one PR per ecosystem.
 version: 2
+
 updates:
     -   package-ecosystem: gradle
         directory: /
@@ -10,6 +11,7 @@ updates:
         groups:
             gradle:
                 patterns: [ "*" ]
+
     -   package-ecosystem: github-actions
         directory: /
         schedule:
