@@ -5,6 +5,7 @@ body:
     -   type: markdown
         attributes:
             value: "Search existing issues first. Report vulnerabilities via SECURITY.md."
+
     -   type: dropdown
         id: platform
         attributes:
@@ -17,6 +18,7 @@ body:
                 - "Web"
         validations:
             required: true
+
     -   type: input
         id: version
         attributes:
@@ -24,6 +26,7 @@ body:
             placeholder: "v0.3.0"
         validations:
             required: true
+
     -   type: textarea
         id: steps
         attributes:
@@ -31,18 +34,21 @@ body:
             placeholder: "1. Open ...\n2. Tap ...\n3. See ..."
         validations:
             required: true
+
     -   type: textarea
         id: expected
         attributes:
             label: "Expected result"
         validations:
             required: true
+
     -   type: textarea
         id: actual
         attributes:
             label: "Actual result"
         validations:
             required: true
+
     -   type: textarea
         id: screenshots
         attributes:
