@@ -1,21 +1,21 @@
 # Opens pull requests when dependencies have updates. Grouped so one week = one PR per ecosystem.
 version: 2
 updates:
-    - package-ecosystem: "gradle"
-      directory: "/"
-      schedule:
-          interval: "weekly"
-      commit-message:
-          prefix: "build"
-      groups:
-          gradle:
-              patterns: ["*"]
-    - package-ecosystem: "github-actions"
-      directory: "/"
-      schedule:
-          interval: "weekly"
-      commit-message:
-          prefix: "ci"
-      groups:
-          actions:
-              patterns: ["*"]
+    -   package-ecosystem: "gradle"
+        directory: "/"
+        schedule:
+            interval: "weekly"
+        commit-message:
+            prefix: "build"
+        groups:
+            gradle:
+                patterns: [ "*" ]
+    -   package-ecosystem: "github-actions"
+        directory: "/"
+        schedule:
+            interval: "weekly"
+        commit-message:
+            prefix: "ci"
+        groups:
+            actions:
+                patterns: [ "*" ]

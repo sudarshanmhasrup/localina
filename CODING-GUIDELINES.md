@@ -22,4 +22,6 @@ requests and releases are in [CONTRIBUTING.md](CONTRIBUTING.md).
 - End every file on its last line, with no trailing newline.
 - Markdown files are named in uppercase (`README.md`) and wrapped at 100 columns, except tables
   and long links.
-- YAML is indented four spaces, and every `name:` value is in double quotes.
+- YAML is indented four spaces per level. A list item that holds keys starts with `-` and three
+  spaces, so its keys line up (`-   name: "Build"`); a plain value has one space (`- "Android"`).
+  Inline lists have inner spaces (`[ "main" ]`), and every `name:` value is in double quotes.

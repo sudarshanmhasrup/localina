@@ -4,7 +4,7 @@ name: "PR check"
 
 on:
     pull_request:
-        branches: ["main"]
+        branches: [ "main" ]
 
 concurrency:
     group: "pr-check-${{ github.event.pull_request.number }}"
@@ -14,11 +14,11 @@ jobs:
     check:
         runs-on: "macos-latest" # macOS so the iOS targets build and test too
         steps:
-            - uses: "actions/checkout@v4"
-            - uses: "actions/setup-java@v4"
-              with:
-                  distribution: "temurin"
-                  java-version: "17"
-            - uses: "gradle/actions/setup-gradle@v4"
-            - name: "Build, test and check the public API (build runs checkKotlinAbi)"
-              run: "./gradlew build --continue"
+            -   uses: "actions/checkout@v4"
+            -   uses: "actions/setup-java@v4"
+                with:
+                    distribution: "temurin"
+                    java-version: "17"
+            -   uses: "gradle/actions/setup-gradle@v4"
+            -   name: "Build, test and check the public API (build runs checkKotlinAbi)"
+                run: "./gradlew build --continue"
