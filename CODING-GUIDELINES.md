@@ -29,4 +29,5 @@ requests and releases are in [CONTRIBUTING.md](CONTRIBUTING.md).
   options and messages) and values YAML would misread without them (`"*"`, `"1.10"`). Everything
   else has no quotes (`uses`, `run`, `runs-on`, `branches`, `id`, `type`).
 - In workflows, one blank line separates the top-level sections (`name`, `on`, `permissions`,
-  `jobs`), comes before `steps:` and separates each step from the next.
+  `jobs`), comes before `steps:` and separates each step from the next. Every step
+  has a `name`.
