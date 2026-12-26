@@ -1,24 +1,12 @@
-public abstract interface annotation class io/github/sudarshanmhasrup/localina/annoations/ExperimentalLocalinaApi : java/lang/annotation/Annotation {
-}
-
-public final class io/github/sudarshanmhasrup/localina/api/Locale : java/lang/Enum {
-	public static final field English Lio/github/sudarshanmhasrup/localina/api/Locale;
-	public static final field Hindi Lio/github/sudarshanmhasrup/localina/api/Locale;
-	public static final field Marathi Lio/github/sudarshanmhasrup/localina/api/Locale;
-	public final fun getCode ()Ljava/lang/String;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lio/github/sudarshanmhasrup/localina/api/Locale;
-	public static fun values ()[Lio/github/sudarshanmhasrup/localina/api/Locale;
-}
-
 public final class io/github/sudarshanmhasrup/localina/api/LocaleUpdater {
 	public static final field $stable I
 	public static final field INSTANCE Lio/github/sudarshanmhasrup/localina/api/LocaleUpdater;
-	public final fun updateLocale (Lio/github/sudarshanmhasrup/localina/api/Locale;)V
+	public final fun getCurrentLocale ()Ljava/lang/String;
+	public final fun resetLocale ()V
 	public final fun updateLocale (Ljava/lang/String;)V
 }
 
 public final class io/github/sudarshanmhasrup/localina/api/LocalinaAppKt {
-	public static final fun LocalinaApp (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun LocalinaApp (ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 

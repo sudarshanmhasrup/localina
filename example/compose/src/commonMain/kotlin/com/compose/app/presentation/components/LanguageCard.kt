@@ -24,8 +24,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.compose.app.domain.model.Language
 import com.compose.app.presentation.theme.ComposeAppTheme
-import io.github.sudarshanmhasrup.localina.annoations.ExperimentalLocalinaApi
-import io.github.sudarshanmhasrup.localina.api.Locale
 
 @Composable
 internal fun LanguageCard(
@@ -65,7 +63,6 @@ internal fun LanguageCard(
     }
 }
 
-@OptIn(ExperimentalLocalinaApi::class)
 @Preview(showBackground = true)
 @Composable
 private fun LanguageCardPreview() {
@@ -73,7 +70,7 @@ private fun LanguageCardPreview() {
         val language = Language(
             name = "English",
             message = "Use this app in English",
-            locale = Locale.English,
+            locale = "en",
             isSelected = true
         )
         LanguageCard(language = language, modifier = Modifier.fillMaxWidth(), onClick = {})

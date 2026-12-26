@@ -7,23 +7,18 @@ import java.util.Locale
 
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 internal actual object LocalAppLocale {
-    private var defaultLocale: Locale? = null
-    private var localAppLocale = staticCompositionLocalOf { Locale.getDefault().toString() }
+    private val localAppLocale = staticCompositionLocalOf<String?> { null }
+    private var systemLocale: Locale? = null
 
     @Composable
-    actual infix fun provides(value: String?): ProvidedValue<*> {
-        if (defaultLocale == null) {
-            defaultLocale = Locale.getDefault()
+    actual fun provides(value: String?): Array<ProvidedValue<*>> {
+        if (value != null) {
+            if (systemLocale == null) systemLocale = Locale.getDefault()
+            Locale.setDefault(Locale.forLanguageTag(value))
+        } else {
+            systemLocale?.let { Locale.setDefault(it) }
+            systemLocale = null
         }
-
-        val newLocale = when (value) {
-            null -> defaultLocale!!
-            else -> {
-                Locale.forLanguageTag(value)
-            }
-        }
-
-        Locale.setDefault(newLocale)
-        return localAppLocale.provides(newLocale.toString())
+        return arrayOf(localAppLocale provides value)
     }
 }
