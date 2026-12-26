@@ -14,7 +14,7 @@ mavenPublish = "0.36.0"
 # library module's configuration and publishing information
 library-group = "io.github.sudarshanmhasrup.localina"
 library-artifactId = "localina"
-library-version = "1.0.0-beta4"
+library-version = "1.0.0-beta5"
 
 # library module's android library package information
 library-androidLibrary-namespace = "io.github.sudarshanmhasrup.localina"
@@ -58,6 +58,7 @@ example-compose-androidLibrary-compileSdk = "37"
 example-compose-androidLibrary-minSdk = "24"
 
 [libraries]
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
 activity = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 splashify = { module = "io.github.sudarshanmhasrup.splashify:splashify", version.ref = "splashify" }
@@ -66,6 +67,7 @@ compose-multiplatform-ui-tooling-preview = { module = "org.jetbrains.compose.ui:
 compose-multiplatform-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 compose-multiplatform-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-multiplatform-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-multiplatform-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
 compose-multiplatform-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
 compose-multiplatform-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
 compose-multiplatform-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }

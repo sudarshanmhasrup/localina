@@ -11,7 +11,7 @@ requests and releases are in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Shared logic goes in `commonMain`. Use `expect`/`actual` only when a platform really differs.
 - A change that is not backward compatible follows the versioning rules in
   [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
-- Anything experimental is marked with `ExperimentalLocalinaApi`.
+- Anything experimental is marked with an opt-in annotation (`@RequiresOptIn`).
 
 ## Example apps
 

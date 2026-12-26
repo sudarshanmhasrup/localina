@@ -1,45 +1,68 @@
 package io.github.sudarshanmhasrup.localina.api
 
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import io.github.sudarshanmhasrup.localina.annoations.ExperimentalLocalinaApi
+import androidx.compose.runtime.setValue
+import io.github.sudarshanmhasrup.localina.internal.normalizeLanguageTag
 
 /**
- * A singleton object that manages and updates the current locale for your Compose Multiplatform app in real time.
+ * Reads and changes the language of your Compose Multiplatform app in real time.
+ *
+ * Your UI must be inside [LocalinaApp] for the change to show.
  *
  * Example usage:
  * ```
- * // Change the app language to Hindi using locale code
  * LocaleUpdater.updateLocale(locale = "hi")
- *
- * // Or change using the Locale enum
- * @OptIn(ExperimentalLocalinaApi::class)
- * LocaleUpdater.updateLocale(locale = Locale.English)
+ * LocaleUpdater.currentLocale // "hi"
+ * LocaleUpdater.resetLocale()
  * ```
  */
-object LocaleUpdater {
-    private val locale = mutableStateOf<String?>(null)
-
-    internal fun getLocale(): MutableState<String?> {
-        return locale
-    }
+public object LocaleUpdater {
+    private var isLocaleChosen = false
 
     /**
-     * Updates the current locale of the app.
+     * The language the app is set to, as a language tag such as `"hi"` or `"pt-BR"`, or `null`
+     * while the app follows the system language.
      *
-     * @param locale The locale code to switch to (e.g., "en", "hi", "fr").
+     * Composables that read this value recompose when it changes. A remembered language is
+     * available here once [LocalinaApp] is in the composition.
+     */
+    public var currentLocale: String? by mutableStateOf(null)
+        private set
+
+    /**
+     * Changes the language of the app.
+     *
+     * @param locale The language tag to switch to, for example `"en"`, `"hi"` or `"pt-BR"`. An
+     * underscore works too (`"pt_BR"`).
+     * @throws IllegalArgumentException If [locale] is not a valid language tag.
      */
     public fun updateLocale(locale: String) {
-        this.locale.value = locale
+        currentLocale = normalizeLanguageTag(locale)
+        isLocaleChosen = true
     }
 
     /**
-     * Changes the app's language to the given [Locale] enum value.
-     *
-     * @param locale The language enum to switch to.
+     * Goes back to the system language and forgets the remembered one.
      */
-    @OptIn(ExperimentalLocalinaApi::class)
-    public fun updateLocale(locale: Locale) {
-        this.locale.value = locale.code
+    public fun resetLocale() {
+        currentLocale = null
+        isLocaleChosen = true
+    }
+
+    /**
+     * Applies the language saved in an earlier run, unless the app already chose one in this run.
+     */
+    internal fun restoreLocale(savedLocale: String?) {
+        if (isLocaleChosen || savedLocale == null) return
+        currentLocale = runCatching { normalizeLanguageTag(savedLocale) }.getOrNull()
+    }
+
+    /**
+     * Puts the object back to how it is when the app starts, so tests do not affect each other.
+     */
+    internal fun resetForTest() {
+        currentLocale = null
+        isLocaleChosen = false
     }
 }

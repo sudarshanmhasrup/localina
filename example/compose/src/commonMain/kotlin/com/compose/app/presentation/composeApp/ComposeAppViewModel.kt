@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.compose.app.domain.model.Language
 import com.compose.app.domain.useCase.LanguageUseCase
-import io.github.sudarshanmhasrup.localina.annoations.ExperimentalLocalinaApi
 import io.github.sudarshanmhasrup.localina.api.LocaleUpdater
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -24,7 +23,6 @@ internal class ComposeAppViewModel(private val useCase: LanguageUseCase) : ViewM
         }
     }
 
-    @OptIn(ExperimentalLocalinaApi::class)
     fun updateSelectedLanguage(language: Language) {
         useCase.updateSelectedLanguage(language = language)
 

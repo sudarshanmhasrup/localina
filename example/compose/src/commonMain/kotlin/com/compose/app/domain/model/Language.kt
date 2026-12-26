@@ -1,11 +1,8 @@
 package com.compose.app.domain.model
 
-import io.github.sudarshanmhasrup.localina.annoations.ExperimentalLocalinaApi
-import io.github.sudarshanmhasrup.localina.api.Locale
-
-internal data class Language @OptIn(ExperimentalLocalinaApi::class) constructor(
+internal data class Language(
     val name: String,
     val message: String,
-    val locale: Locale,
+    val locale: String,
     val isSelected: Boolean
 )

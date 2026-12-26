@@ -19,7 +19,7 @@ Add Localina to your module's `build.gradle.kts`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.sudarshanmhasrup.localina:localina:1.0.0-beta4")
+            implementation("io.github.sudarshanmhasrup.localina:localina:1.0.0-beta5")
         }
     }
 }
@@ -32,7 +32,7 @@ Add this to `libs.versions.toml`, then use `implementation(libs.localina)`:
 
 ```toml
 [versions]
-localina = "1.0.0-beta4"
+localina = "1.0.0-beta5"
 
 [libraries]
 localina = { module = "io.github.sudarshanmhasrup.localina:localina", version.ref = "localina" }
@@ -65,8 +65,21 @@ fun App() {
 **3. Change the language** from anywhere, using its language code:
 
 ```kotlin
-LocaleUpdater.updateLocale(locale = "hi")
+LocaleUpdater.updateLocale(locale = "hi") // Or with a region: "pt-BR"
+LocaleUpdater.currentLocale               // "hi", or null while the app follows the system
+LocaleUpdater.resetLocale()               // Back to the system language
 ```
+
+An invalid code throws an `IllegalArgumentException`.
+
+### What happens when the language changes
+
+- **State stays.** Typed text, scroll positions and everything else in `remember` are kept. If you
+  compute a text or a format inside `remember`, add `LocaleUpdater.currentLocale` as a key.
+- **The layout direction follows the language**, for example right-to-left for Arabic.
+- **The choice is remembered** the next time the app starts. To save it yourself, use
+  `LocalinaApp(rememberLocale = false)`. On the web it is saved per origin, so apps on the same
+  origin share it.
 
 ### Extra step for web
 

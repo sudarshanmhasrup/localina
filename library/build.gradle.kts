@@ -52,11 +52,19 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.compose.multiplatform.ui)
         }
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.compose.multiplatform.foundation)
+            implementation(libs.compose.multiplatform.ui.test)
+        }
+        jvmTest.dependencies {
+            implementation(compose.desktop.currentOs)
+        }
     }
 }
 
 mavenPublishing {
-    publishToMavenCentral()
+    publishToMavenCentral(automaticRelease = true)
     signAllPublications()
 
     coordinates(
